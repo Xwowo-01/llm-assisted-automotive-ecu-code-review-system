@@ -1,0 +1,13 @@
+[
+  "../../../CodePack1/HillStartAssist.c",
+  "../../../CodePack1/ACC_FollowingControl.c",
+  "assertion.c",
+  "mixed.c",
+  "boundary.c",
+  "defects.c",
+  "main.c",
+  "../../../CodePack1/MotorTempPowerLimit.c",
+  "../../../CodePack1/PrechargeCompletionDetector.c",
+  "../../../CodePack1/TractionVoltageDetection.c"
+]
+

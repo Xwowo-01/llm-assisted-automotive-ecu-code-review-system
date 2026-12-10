@@ -1,0 +1,9 @@
+Temperature Alarm
+
+The alarm is initially off. Each update receives one temperature reading in
+whole degrees Celsius and returns the current alarm state (true = on).
+
+Above 90 degrees Celsius, the alarm shall turn on.
+Below 85 degrees Celsius, the alarm shall turn off.
+From 85 through 90 degrees Celsius, including both limits, the alarm shall
+retain its previous state.

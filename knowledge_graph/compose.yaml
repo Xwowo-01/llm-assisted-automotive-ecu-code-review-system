@@ -1,0 +1,23 @@
+name: automil-knowledge
+services:
+  neo4j:
+    image: neo4j:5.26-community@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008
+    ports:
+      - "127.0.0.1:7474:7474"
+      - "127.0.0.1:7687:7687"
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/neo4j_auth
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 128m
+    volumes:
+      - graph-data:/data
+      - ./export:/var/lib/neo4j/import
+    secrets:
+      - neo4j_auth
+    restart: unless-stopped
+volumes:
+  graph-data:
+secrets:
+  neo4j_auth:
+    file: ./.local/neo4j_auth

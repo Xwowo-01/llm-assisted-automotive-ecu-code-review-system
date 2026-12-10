@@ -1,0 +1,18 @@
+Dry run alarm / integration note
+
+The coolant distribution block accounts for flow delivered downstream of the bypass.
+Heating and battery-conditioning requests share the available hydraulic capacity.
+
+A stopped pump clears the flow cache. While running, update it only when the meter
+chamber is full of liquid.
+
+While the pump runs, four consecutive 100 ms readings below 12 dL/min set the dry-run
+alarm. Stop or recovered delivery clears it.
+
+The handoff signal is flow_dlmin (coolant flow in decilitres per minute).
+
+Accepted pin ranges (inclusive): meter_dlmin [0, 300], liquid_full [0, 1], stopped [0,
+1], running [0, 1]
+
+Call ResetDryRunAlarm at startup (wet_flow = 0, low_ticks = 0). Dispatch
+hvac_dry_run_alarm once every 100 ms. State carries across consecutive dispatches.

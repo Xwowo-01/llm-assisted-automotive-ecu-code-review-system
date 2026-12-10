@@ -1,0 +1,6 @@
+Battery cooling fan control
+
+- The fan shall demand 100% when the coolant signal is invalid.
+- At a valid coolant temperature of 95.0 °C or higher, the fan shall demand 100%.
+- The fan shall use hysteresis to avoid repeated speed changes around the temperature thresholds.
+- Fan duty shall be between 0% and 100%.
